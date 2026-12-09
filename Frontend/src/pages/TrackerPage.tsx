@@ -4,16 +4,21 @@ import { Link, useNavigate, useSearchParams } from 'react-router'
 import { BatteryMedium, Bell, BellRing, CircleAlert, MapPinOff, ShieldCheck, Siren, Wifi } from 'lucide-react'
 import AppLayout from '../components/app/AppLayout'
 import TrackerPhotos from '../components/app/TrackerPhotos'
+import HistoryPanel from '../components/app/HistoryPanel'
 import ZonesPanel from '../components/app/ZonesPanel'
 import TrackerMap from '../components/app/TrackerMap'
 import { DEMO_ENABLED } from '../demo/config'
 import DemoBanner from '../demo/DemoBanner'
 import { useDemoPlayer } from '../demo/useDemoPlayer'
 import { api, errorMessage } from '../lib/api'
+import { directionOf, movementOf } from '../lib/movement'
+import { onTrackerUpdate, realtimeEnabled } from '../lib/realtime'
 import { beep, unlockAudio } from '../lib/sound'
 import type { TrackerAlert, TrackerDashboard, TrackerListItem } from '../lib/types'
 
-const POLL_MS = 2000 // the map asks the API for news every 2 seconds
+// With real time (Reverb) the server tells us when there is news, so the regular refresh is
+// only a safety net. Without it, the map asks the API every 2 seconds.
+const POLL_MS = realtimeEnabled ? 15_000 : 2000
 
 type DisplayState = 'safe' | 'outside' | 'sos' | 'unknown' | 'offline'
 
@@ -112,11 +117,19 @@ export default function TrackerPage() {
 
     void load()
     const timer = setInterval(load, POLL_MS)
+    const stopListening = onTrackerUpdate(trackerId, () => void load()) // instant refresh on news
     return () => {
       cancelled = true
       clearInterval(timer)
+      stopListening()
     }
   }, [trackerId, announce, showError])
+
+  // Opened with #zones (from "Set a safe zone"): scroll to the zones panel once it is on screen
+  const hasData = data !== null
+  useEffect(() => {
+    if (hasData && window.location.hash === '#zones') document.getElementById('zones')?.scrollIntoView({ behavior: 'smooth' })
+  }, [hasData])
 
   // A clock for "last signal 12 s ago"
   useEffect(() => {
@@ -186,6 +199,9 @@ export default function TrackerPage() {
 
   const { tracker } = data
   const name = (tracker.child?.name ?? tracker.child_name ?? '').split(' ')[0]
+  const latest = data.trail.at(-1)
+  const movement = data.is_online ? movementOf(latest) : null // an old speed would be misleading
+  const direction = movement ? directionOf(latest) : null
   const state: DisplayState = data.status === 'unknown' ? 'unknown' : !data.is_online ? 'offline' : data.status
   const style = STATE_STYLE[state]
   const silentFor = tracker.last_seen_at ? Math.max(0, Math.round((now - Date.parse(tracker.last_seen_at)) / 1000)) : null
@@ -236,6 +252,22 @@ export default function TrackerPage() {
                   {tracker.battery ?? '–'}%
                 </dd>
               </div>
+              {/* Ported GPS details, in plain words only (no km/h, degrees or HDOP on screen) */}
+              {movement && (
+                <div>
+                  <dt className="label-mono text-[0.65rem] opacity-80">{t('app.tracker.movement')}</dt>
+                  <dd className="font-semibold">
+                    {t(`app.tracker.move.${movement}`)}
+                    {direction && ` · ${t(`app.tracker.dir.${direction}`)}`}
+                  </dd>
+                </div>
+              )}
+              {latest?.fix_quality && (
+                <div>
+                  <dt className="label-mono text-[0.65rem] opacity-80">{t('app.tracker.precision')}</dt>
+                  <dd className="font-semibold">{t(`app.tracker.quality.${latest.fix_quality}`)}</dd>
+                </div>
+              )}
             </dl>
           </div>
 
@@ -256,6 +288,8 @@ export default function TrackerPage() {
           </button>
 
           {trackerId && <TrackerPhotos trackerId={trackerId} photos={data.photos ?? []} />}
+
+          {trackerId && !demo.scenario && <HistoryPanel trackerId={trackerId} />}
 
           {trackerId && !demo.scenario && (
             <ZonesPanel

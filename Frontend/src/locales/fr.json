@@ -351,7 +351,30 @@
       "legendChild": "Position de l'enfant",
       "camera": "Caméra",
       "noPhotos": "Pas encore de photo. Le boîtier en envoie une toutes les 2 minutes, et tout de suite en cas de SOS.",
-      "statusTextNoZone": "{{name}} envoie sa position. Ajoutez une zone sûre (école, maison) pour être prévenu si {{name}} en sort."
+      "statusTextNoZone": "{{name}} envoie sa position. Ajoutez une zone sûre (école, maison) pour être prévenu si {{name}} en sort.",
+      "movement": "Déplacement",
+      "precision": "Précision de la position",
+      "move": {
+        "stopped": "Immobile",
+        "walking": "À pied",
+        "vehicle": "En véhicule"
+      },
+      "dir": {
+        "n": "vers le nord",
+        "ne": "vers le nord-est",
+        "e": "vers l’est",
+        "se": "vers le sud-est",
+        "s": "vers le sud",
+        "sw": "vers le sud-ouest",
+        "w": "vers l’ouest",
+        "nw": "vers le nord-ouest"
+      },
+      "quality": {
+        "excellent": "Très précise",
+        "good": "Précise",
+        "moderate": "Approximative",
+        "poor": "Peu fiable (signal faible)"
+      }
     },
     "report": {
       "eyebrow": "Signalement · sans compte",
@@ -852,7 +875,8 @@
         "tipsPrivate": "Seuls vous et la police voyez ces messages.",
         "noTips": "Aucun signalement pour l’instant.",
         "seeOnMap": "Voir sur la carte"
-      }
+      },
+      "setZone": "Définir une zone sûre (école, maison) pour être prévenu"
     },
     "zones": {
       "title": "Zones sûres",
@@ -930,6 +954,16 @@
       "cta": "Vous l’avez vu(e) ? Scannez le code",
       "police": "Urgence : Police 117",
       "caption": "ENFANT DISPARU : {{name}}, {{age}} ans. Vu(e) pour la dernière fois à {{place}}, {{date}}. Si vous l’avez vu(e) ou savez quelque chose, cliquez ici (2 gestes, privé) : {{url}} Merci de partager."
+    },
+    "history": {
+      "title": "Historique",
+      "show": "Voir",
+      "hide": "Masquer",
+      "day": "Jour",
+      "empty": "Aucune position enregistrée ce jour-là.",
+      "see": "Carte",
+      "more": "Positions plus anciennes",
+      "kept": "Les positions sont gardées 30 jours, puis supprimées automatiquement."
     }
   }
 }

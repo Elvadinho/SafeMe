@@ -22,6 +22,13 @@ class StoreTrackerLocationRequest extends FormRequest
             'sos'         => ['nullable', 'boolean'],
             // A device can send points it saved while offline. Not in the future, not older than 1 day.
             'recorded_at' => ['nullable', 'date', 'before_or_equal:now', 'after:-1 day'],
+            // Optional GPS quality data (bounds = physically possible values, anything else is rejected).
+            // (0,0) "no fix" positions are already refused by the Cameroon bounds of lat / lng.
+            'speed_kmh'   => ['nullable', 'numeric', 'between:0,300'],
+            'heading'     => ['nullable', 'numeric', 'between:0,360'],
+            'altitude_m'  => ['nullable', 'numeric', 'between:-500,9000'],
+            'satellites'  => ['nullable', 'integer', 'between:0,60'],
+            'hdop'        => ['nullable', 'numeric', 'between:0,99.99'],
         ];
     }
 }

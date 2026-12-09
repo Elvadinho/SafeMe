@@ -82,6 +82,7 @@ Route::prefix('v1')->group(function () {
         Route::put('trackers/{tracker}/zones/{zone}', [TrackerController::class, 'updateZone'])->name('trackers.zones.update');
         Route::delete('trackers/{tracker}/zones/{zone}', [TrackerController::class, 'destroyZone'])->name('trackers.zones.destroy');
         Route::get('trackers/{tracker}/photos/{photo}', [TrackerController::class, 'photo'])->name('trackers.photos.show');
+        Route::get('trackers/{tracker}/history', [TrackerController::class, 'history'])->name('trackers.history');
         Route::post('trackers/{tracker}/alerts/read', [TrackerController::class, 'readAlerts'])->name('trackers.alerts.read');
         // (the presentation demo has its own route file: routes/demo.php)
     });
@@ -108,6 +109,7 @@ Route::prefix('v1')->group(function () {
 
         Route::get('devices', [DeviceController::class, 'index'])->name('devices.index');
         Route::get('devices/{device}', [DeviceController::class, 'show'])->name('devices.show');
+        Route::get('devices/{device}/history', [DeviceController::class, 'history'])->name('devices.history');
         Route::post('devices/{device}/lock', [DeviceController::class, 'lock'])->name('devices.lock');
         Route::post('devices/{device}/unlock', [DeviceController::class, 'unlock'])->name('devices.unlock');
         Route::post('devices/{device}/reset-claim', [DeviceController::class, 'resetClaim'])->name('devices.reset-claim');

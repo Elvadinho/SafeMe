@@ -114,6 +114,11 @@ export default function MeHomePage() {
                         <MapPin className="size-3.5" aria-hidden="true" />
                         {t('app.me.openMap')}
                       </Link>
+                      {(d.tracker.zones?.length ?? 0) === 0 && (
+                        <Link to={`/tracker?id=${d.tracker.public_id}#zones`} className="w-full rounded-md bg-amber-soft px-2 py-1 text-xs font-semibold text-amber-deep underline underline-offset-4">
+                          {t('app.me.setZone')}
+                        </Link>
+                      )}
                     </div>
                   ))
                 )}

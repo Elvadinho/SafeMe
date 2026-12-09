@@ -351,7 +351,30 @@
       "legendChild": "Child's position",
       "camera": "Camera",
       "noPhotos": "No photo yet. The device sends one every 2 minutes, and at once on SOS.",
-      "statusTextNoZone": "{{name}} is sending a position. Add a safe zone (school, home) to be warned when {{name}} leaves it."
+      "statusTextNoZone": "{{name}} is sending a position. Add a safe zone (school, home) to be warned when {{name}} leaves it.",
+      "movement": "Moving",
+      "precision": "Position precision",
+      "move": {
+        "stopped": "Not moving",
+        "walking": "On foot",
+        "vehicle": "In a vehicle"
+      },
+      "dir": {
+        "n": "heading north",
+        "ne": "heading north-east",
+        "e": "heading east",
+        "se": "heading south-east",
+        "s": "heading south",
+        "sw": "heading south-west",
+        "w": "heading west",
+        "nw": "heading north-west"
+      },
+      "quality": {
+        "excellent": "Very precise",
+        "good": "Precise",
+        "moderate": "Approximate",
+        "poor": "Not reliable (weak signal)"
+      }
     },
     "report": {
       "eyebrow": "Report · no account",
@@ -852,7 +875,8 @@
         "tipsPrivate": "Only you and the police see these messages.",
         "noTips": "No tip yet.",
         "seeOnMap": "See on the map"
-      }
+      },
+      "setZone": "Set a safe zone (school, home) to be warned"
     },
     "zones": {
       "title": "Safe zones",
@@ -930,6 +954,16 @@
       "cta": "Seen this child? Scan the code",
       "police": "Emergency: Police 117",
       "caption": "MISSING CHILD: {{name}}, {{age}} years old. Last seen at {{place}}, {{date}}. If you saw this child or know anything, tap here (2 taps, private): {{url}} Please share."
+    },
+    "history": {
+      "title": "History",
+      "show": "Show",
+      "hide": "Hide",
+      "day": "Day",
+      "empty": "No position recorded on this day.",
+      "see": "Map",
+      "more": "Earlier positions",
+      "kept": "Positions are kept 30 days, then deleted automatically."
     }
   }
 }

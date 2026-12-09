@@ -110,6 +110,28 @@ class TrackerController extends Controller
         return response()->json(['message' => __('Safe zone deleted.')]);
     }
 
+    /** GET /api/v1/my/trackers/{tracker}/history?from=...&to=...&page=... */
+    public function history(Request $request, TrackerDevice $tracker): JsonResponse
+    {
+        $this->trackers->ensureOwner($tracker, $request->user());
+
+        return response()->json($this->trackers->history($tracker, ...$this->period($request)));
+    }
+
+    /** from / to as dates, at most 31 days apart (a bigger range is a scraping attempt, not a parent). */
+    public static function period(Request $request): array
+    {
+        $data = $request->validate([
+            'from' => ['nullable', 'date'],
+            'to'   => ['nullable', 'date', 'after_or_equal:from'],
+        ]);
+        $from = isset($data['from']) ? \Illuminate\Support\Carbon::parse($data['from']) : null;
+        $to = isset($data['to']) ? \Illuminate\Support\Carbon::parse($data['to']) : null;
+        abort_if($from && $to && $from->diffInDays($to) > 31, 422, __('Choose a period of 31 days or less.'));
+
+        return [$from, $to];
+    }
+
     /** POST /api/v1/my/trackers/{tracker}/alerts/read */
     public function readAlerts(Request $request, TrackerDevice $tracker): JsonResponse
     {

@@ -55,6 +55,17 @@ class DeviceController extends Controller
         ]);
     }
 
+    /** GET /admin/devices/{device}/history: an investigation. AUDITED like the live view. */
+    public function history(Request $request, TrackerDevice $device): JsonResponse
+    {
+        [$from, $to] = \Modules\Children\Http\Controllers\TrackerController::period($request);
+        $this->audit->log($request->user(), 'tracker.history_viewed_by_admin', $device, [
+            'from' => $from?->toIso8601String(), 'to' => $to?->toIso8601String(),
+        ]);
+
+        return response()->json($this->trackers->history($device, $from, $to));
+    }
+
     public function lock(Request $request, TrackerDevice $device): JsonResponse
     {
         return response()->json(['tracker' => $this->devices->setLocked($device, true, $request->user())]);

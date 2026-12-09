@@ -4,7 +4,9 @@ namespace Modules\Children\Tests\Feature;
 
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\RateLimiter;
+use Modules\Children\Events\TrackerUpdated;
 
 use Modules\Children\Models\Child;
 use Modules\Children\Models\TrackerAlert;
@@ -357,6 +359,78 @@ class TrackerTest extends TestCase
 
         $this->sendPoint($row, self::INSIDE)->assertForbidden();
         $this->assertDatabaseHas('audit_logs', ['action' => 'tracker.viewed_by_admin', 'subject_id' => $publicId]);
+    }
+
+    // ── Ported from the sime23 prototype: GPS quality, history, real time ──
+
+    #[Test]
+    public function gps_quality_data_is_stored_and_turned_into_plain_words(): void
+    {
+        [$parent, $publicId, $row] = $this->claimedTracker();
+
+        $this->sendPoint($row, self::INSIDE, ['speed_kmh' => 4.2, 'heading' => 359.6, 'altitude_m' => 760, 'satellites' => 9, 'hdop' => 1.1])->assertCreated();
+        $this->sendPoint($row, self::INSIDE, ['satellites' => 99])->assertUnprocessable(); // impossible value
+
+        $this->actingAs($parent)->getJson("/api/v1/my/trackers/{$publicId}")
+            ->assertJsonPath('trail.0.speed_kmh', 4.2)
+            ->assertJsonPath('trail.0.heading', 0) // 359.6 rounds to 360 = north (0)
+            ->assertJsonPath('trail.0.fix_quality', 'excellent');
+    }
+
+    #[Test]
+    public function the_history_is_only_for_the_owner_and_admin_reads_are_audited(): void
+    {
+        [$parent, $publicId, $row] = $this->claimedTracker();
+        $this->sendPoint($row, self::INSIDE);
+        $this->sendPoint($row, self::OUTSIDE);
+
+        $this->actingAs($parent)->getJson("/api/v1/my/trackers/{$publicId}/history")->assertOk()->assertJsonPath('total', 2);
+        $this->getJson("/api/v1/my/trackers/{$publicId}/history?from=2026-01-01&to=2026-06-01")->assertUnprocessable(); // > 31 days
+
+        $this->actingAs(User::factory()->create())->getJson("/api/v1/my/trackers/{$publicId}/history")->assertNotFound();
+
+        $this->actingAs($this->superAdmin())->getJson("/api/v1/admin/devices/{$publicId}/history")->assertOk();
+        $this->assertDatabaseHas('audit_logs', ['action' => 'tracker.history_viewed_by_admin', 'subject_id' => $publicId]);
+    }
+
+    #[Test]
+    public function only_the_owner_may_join_the_real_time_channel(): void
+    {
+        config([
+            'broadcasting.default' => 'reverb',
+            'broadcasting.connections.reverb.key' => 'test-key',
+            'broadcasting.connections.reverb.secret' => 'test-secret',
+            'broadcasting.connections.reverb.app_id' => '1',
+        ]);
+        // The channel rules were registered on the "null" test broadcaster: register them on Reverb
+        \Illuminate\Support\Facades\Broadcast::purge();
+        require base_path('routes/channels.php');
+        [$parent, $publicId] = $this->claimedTracker();
+        $auth = fn () => $this->postJson('/api/broadcasting/auth', ['socket_id' => '1234.5678', 'channel_name' => "private-tracker.{$publicId}"]);
+
+        $this->actingAs($parent);
+        $auth()->assertOk();
+        $this->actingAs(User::factory()->create());
+        $auth()->assertForbidden();
+        $this->app['auth']->forgetGuards();
+        $auth()->assertUnauthorized();
+    }
+
+    #[Test]
+    public function each_point_pushes_a_signal_without_any_position(): void
+    {
+        Event::fake([TrackerUpdated::class]);
+        [, $publicId, $row] = $this->claimedTracker();
+
+        $this->sendPoint($row, self::OUTSIDE)->assertCreated();
+
+        Event::assertDispatched(TrackerUpdated::class, function (TrackerUpdated $event) use ($publicId) {
+            $payload = $event->broadcastWith();
+
+            return $event->trackerId === $publicId
+                && $event->broadcastOn()[0]->name === "private-tracker.{$publicId}"
+                && ! array_key_exists('lat', $payload) && ! array_key_exists('lng', $payload);
+        });
     }
 
     #[Test]

@@ -21,7 +21,7 @@ class ChildService
     public function listFor(User $parent): Collection
     {
         return Child::where('user_id', $parent->id)
-            ->with('devices')
+            ->with('devices.zones')
             ->oldest()
             ->get()
             ->map(fn (Child $child) => [

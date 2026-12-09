@@ -141,9 +141,20 @@ bool sendPoint(bool sos) {
     return false;
   }
 
-  char body[160];
-  snprintf(body, sizeof(body), "{\"lat\":%.6f,\"lng\":%.6f,\"battery\":%d,\"sos\":%s}",
-           lastLat, lastLng, readBattery(), sos ? "true" : "false");
+  // GPS quality data (speed, direction, altitude, satellites, HDOP) only with a FRESH fix:
+  // for an SOS on the last known position these values would be wrong, so they are left out.
+  char extra[128] = "";
+  if (fresh) {
+    snprintf(extra, sizeof(extra), ",\"speed_kmh\":%.1f,\"heading\":%.0f,\"altitude_m\":%.1f,\"satellites\":%u,\"hdop\":%.2f",
+             gps.speed.isValid() ? gps.speed.kmph() : 0.0,
+             gps.course.isValid() ? gps.course.deg() : 0.0,
+             gps.altitude.isValid() ? gps.altitude.meters() : 0.0,
+             (unsigned)gps.satellites.value(),
+             gps.hdop.isValid() ? gps.hdop.hdop() : 99.0);
+  }
+  char body[256];
+  snprintf(body, sizeof(body), "{\"lat\":%.6f,\"lng\":%.6f,\"battery\":%d,\"sos\":%s%s}",
+           lastLat, lastLng, readBattery(), sos ? "true" : "false", extra);
 
   HTTPClient http;
   beginRequest(http, "/tracker/locations");

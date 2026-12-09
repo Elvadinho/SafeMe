@@ -62,7 +62,7 @@ export default function ZonesPanel({
   }
 
   return (
-    <section className="card p-4">
+    <section id="zones" className="card scroll-mt-24 p-4">
       <div className="flex items-center justify-between gap-2">
         <h2 className="text-2xl text-teal-deep">{t('app.zones.title')}</h2>
         {!isAdding && zones.length < 10 && (

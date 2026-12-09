@@ -44,6 +44,7 @@ class DeviceLocationController extends Controller
             $request->validated('battery'),
             $request->boolean('sos'),
             $request->filled('recorded_at') ? Carbon::parse($request->validated('recorded_at')) : null,
+            $request->safe()->only(['speed_kmh', 'heading', 'altitude_m', 'satellites', 'hdop']),
         );
 
         // Short answer: a small device on a slow 2G network does not need more.

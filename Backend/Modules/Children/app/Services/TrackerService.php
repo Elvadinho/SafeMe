@@ -12,6 +12,7 @@ use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Modules\Children\Enums\TrackerAlertType;
+use Modules\Children\Events\TrackerUpdated;
 use Modules\Children\Models\SafeZone;
 use Modules\Children\Models\TrackerAlert;
 use Modules\Children\Models\TrackerDevice;
@@ -121,6 +122,21 @@ class TrackerService
         ];
     }
 
+    /**
+     * Where the child was between two dates (default: the last 24 hours), newest first,
+     * 50 per page. Only the history still kept (tracker.history_days) can be returned.
+     */
+    public function history(TrackerDevice $device, ?Carbon $from, ?Carbon $to): \Illuminate\Contracts\Pagination\LengthAwarePaginator
+    {
+        $to ??= now();
+        $from ??= $to->copy()->subDay();
+
+        return $device->locations()
+            ->whereBetween('recorded_at', [$from, $to])
+            ->latest('recorded_at')->latest('id')
+            ->paginate(50);
+    }
+
     public function markAlertsRead(TrackerDevice $device): void
     {
         $device->alerts()->whereNull('read_at')->update(['read_at' => now()]);
@@ -171,11 +187,15 @@ class TrackerService
      *
      * @return TrackerAlert[] the new alerts
      */
-    public function record(TrackerDevice $device, float $lat, float $lng, ?int $battery, bool $sos, ?Carbon $recordedAt = null): array
+    public function record(TrackerDevice $device, float $lat, float $lng, ?int $battery, bool $sos, ?Carbon $recordedAt = null, array $gps = []): array
     {
         $recordedAt ??= now();
+        $gps = array_intersect_key($gps, array_flip(['speed_kmh', 'heading', 'altitude_m', 'satellites', 'hdop']));
+        if (isset($gps['heading'])) {
+            $gps['heading'] = ((int) round($gps['heading'])) % 360;
+        }
 
-        return DB::transaction(function () use ($device, $lat, $lng, $battery, $sos, $recordedAt) {
+        $alerts = DB::transaction(function () use ($device, $lat, $lng, $battery, $sos, $recordedAt, $gps) {
             // Lock the row: two points arriving at the same time cannot both create "left zone".
             $device = TrackerDevice::whereKey($device->id)->lockForUpdate()->first();
 
@@ -189,7 +209,7 @@ class TrackerService
             }
 
             $device->locations()->create([
-                'lat' => $lat, 'lng' => $lng, 'battery' => $battery, 'is_sos' => $sos, 'recorded_at' => $recordedAt,
+                'lat' => $lat, 'lng' => $lng, 'battery' => $battery, 'is_sos' => $sos, 'recorded_at' => $recordedAt, ...$gps,
             ]);
 
             $zones = $device->zones;
@@ -227,6 +247,17 @@ class TrackerService
 
             return $alerts;
         });
+
+        // REAL TIME: tell the owner live map "this tracker changed" (no position in the message:
+        // the page re-reads it through the authenticated API). After the commit, never before.
+        // A broadcast failure (Reverb down) must never lose the GPS point: polling still works.
+        try {
+            broadcast(new TrackerUpdated($device->public_id, $alerts !== []));
+        } catch (\Throwable $e) {
+            Log::warning('Tracker broadcast failed', ['error' => $e->getMessage()]);
+        }
+
+        return $alerts;
     }
 
     // ── Helpers ────────────────────────────────────────

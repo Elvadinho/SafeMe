@@ -144,12 +144,21 @@ export type Tracker = {
   is_inside: boolean | null
 }
 
+export type FixQuality = 'excellent' | 'good' | 'moderate' | 'poor'
+
 export type TrackerPoint = {
   lat: number
   lng: number
   battery: number | null
   is_sos: boolean
   recorded_at: string
+  // Optional GPS details (older devices do not send them)
+  speed_kmh?: number | null
+  heading?: number | null
+  altitude_m?: number | null
+  satellites?: number | null
+  hdop?: number | null
+  fix_quality?: FixQuality | null
 }
 
 export type TrackerAlertType = 'left_zone' | 'back_in_zone' | 'sos'
