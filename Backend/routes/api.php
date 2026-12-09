@@ -23,5 +23,6 @@ Route::prefix('v1')->group(function () {
         Route::get('users', [UserController::class, 'index']);
         Route::post('users/admins', [UserController::class, 'storeAdmin']);
         Route::patch('users/{user}/role', [UserController::class, 'updateRole']);
+        Route::patch('users/{user}/suspend', [UserController::class, 'suspend']);
     });
 });

@@ -16,6 +16,16 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->alias([
             'role' => \App\Http\Middleware\EnsureUserHasRole::class,
         ]);
+
+        // Behind a load balancer / reverse proxy (production at scale), every request seems to come
+        // from the proxy IP: the per-IP rate limits would then block EVERYONE together. Trust the
+        // proxy addresses listed in TRUSTED_PROXIES so request()->ip() is the real client again.
+        if ($proxies = env('TRUSTED_PROXIES')) {
+            $middleware->trustProxies(at: $proxies === '*' ? '*' : array_map('trim', explode(',', $proxies)));
+        }
+
+        // Every API answer in the visitor's language (fr / en)
+        $middleware->api(append: [\App\Http\Middleware\SetLocaleFromHeader::class]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(

@@ -31,6 +31,21 @@ class UserService
         return $user;
     }
 
+    /** Suspend: logged out everywhere at once (tokens deleted) and login refused. */
+    public function setSuspended(User $target, bool $suspended, User $actor): User
+    {
+        abort_if($target->role === UserRole::SuperAdmin, 403, 'The super admin cannot be suspended.');
+        abort_if($target->is($actor), 403, 'You cannot suspend yourself.');
+
+        $target->forceFill(['suspended_at' => $suspended ? now() : null])->save();
+        if ($suspended) {
+            $target->tokens()->delete();
+        }
+        app(AuditService::class)->log($actor, $suspended ? 'user.suspended' : 'user.restored', $target, ['email' => $target->email]);
+
+        return $target;
+    }
+
     public function changeRole(User $target, UserRole $role, User $actor): User
     {
         // The super admin account can never be changed through the API.

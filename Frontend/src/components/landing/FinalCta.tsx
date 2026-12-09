@@ -1,3 +1,4 @@
+import { withBase } from '../../utils/withBase'
 import { useTranslation } from 'react-i18next'
 import { FileText, Phone, Siren } from 'lucide-react'
 import ButtonLink from './ButtonLink'
@@ -19,12 +20,11 @@ export default function FinalCta() {
           <p className="mx-auto mt-5 max-w-xl text-lg text-pretty">{t('cta.text')}</p>
 
           <div className="mt-10 flex flex-col justify-center gap-4 sm:flex-row">
-            {/* placeholder: becomes href="/report" when we build the report form */}
-            <ButtonLink href="#report" size="lg">
+            <ButtonLink href={withBase('/report')} size="lg">
               <Siren className="size-5" aria-hidden="true" />
               {t('cta.report')}
             </ButtonLink>
-            <ButtonLink href="#modules" variant="secondary" size="lg">
+            <ButtonLink href={withBase('/documents/found')} variant="secondary" size="lg">
               <FileText className="size-5" aria-hidden="true" />
               {t('cta.document')}
             </ButtonLink>

@@ -10,23 +10,26 @@
     "closeMenu": "Close menu",
     "language": "Language",
     "home": "SafeMe home",
-    "main": "Main navigation"
+    "main": "Main navigation",
+    "alerts": "Alerts",
+    "documents": "Documents",
+    "login": "Log in"
   },
   "hero": {
     "eyebrow": "Cameroon · Verified alerts · FR / EN",
     "titleStart": "When a child goes missing,",
     "titleAccent": "every minute counts.",
-    "subtitle": "SafeMe replaces scattered social media posts with verified, geolocated alerts sent to the people who are actually nearby.",
+    "subtitle": "SafeMe replaces scattered social media posts with alerts verified by an officer, placed on a map and visible to the people nearby.",
     "ctaReport": "Report a missing child",
-    "ctaDemo": "See the demo",
+    "ctaDemo": "See the demonstration",
     "stats": [
       {
         "value": "10",
         "label": "Regions covered"
       },
       {
-        "value": "5 km",
-        "label": "Initial alert radius"
+        "value": "1 km",
+        "label": "Starting zone, +2 km per hour"
       },
       {
         "value": "117",
@@ -34,9 +37,10 @@
       },
       {
         "value": "0",
-        "label": "Parent numbers exposed"
+        "label": "Parent numbers published"
       }
-    ]
+    ],
+    "ctaAlerts": "See the alerts"
   },
   "why": {
     "eyebrow": "Why SafeMe",
@@ -53,12 +57,12 @@
     },
     "masked": {
       "title": "Protected number",
-      "text": "Contact goes through the app. The parents' phone number is never shown.",
+      "text": "Parents' numbers are never shown: only officers can call them.",
       "number": "+237 6•• ••• •42"
     },
     "nearby": {
       "title": "Neighbours first",
-      "text": "People close to the last known place are alerted first, then the radius grows."
+      "text": "The map shows the alerts around you, and the search zone widens with time."
     },
     "timeline": {
       "title": "Sightings on a map",
@@ -73,23 +77,23 @@
   },
   "how": {
     "eyebrow": "How it works",
-    "title": "From the alert to the first sighting, in minutes",
+    "title": "From report to first sighting, in minutes",
     "steps": [
       {
         "title": "The parent reports",
-        "text": "Photo, description, last place and time the child was seen."
+        "text": "No account: photo, last place and time, plus the birth certificate and ID to prove the link."
       },
       {
-        "title": "A moderator verifies",
-        "text": "The alert is checked before it goes public, to stop false information."
+        "title": "An officer verifies",
+        "text": "They call the parent and check the documents before anything is published."
       },
       {
-        "title": "Neighbours are alerted",
-        "text": "Nearby users get the alert, and the radius grows over time."
+        "title": "The alert is published",
+        "text": "It appears on the public map; the search zone grows with time."
       },
       {
-        "title": "Sightings come in",
-        "text": "Every \"I saw this child\" appears live on the family's map."
+        "title": "Citizens report sightings",
+        "text": "Each \"I saw them\" is checked by an officer, then the search zone moves."
       }
     ]
   },
@@ -101,24 +105,24 @@
       "title": "Missing children",
       "text": "A verified, geolocated alert system, built for the first hours, the ones that matter most.",
       "features": [
-        "Alerts approved before publishing",
-        "Live map of sightings",
-        "Countdown of the critical hours",
-        "Protected messaging with the family"
+        "Verified by an officer before publication",
+        "Public map with a search zone",
+        "Parent's number never published",
+        "Case follow-up with a code"
       ],
       "cta": "Report a missing child"
     },
     "documents": {
       "tag": "Community module",
       "title": "Found documents",
-      "text": "An ID card, a passport, a diploma? Help its owner get it back safely.",
+      "text": "An ID card, a passport, a diploma? Declare it found or lost: SafeMe makes the match.",
       "features": [
-        "Sensitive numbers masked",
-        "Search by the owner's name",
-        "Verification question before contact",
-        "Drop-off points on the map"
+        "Automatic lost ↔ found matching",
+        "Masked names, full number never stored",
+        "Contact shared only after validation",
+        "No account needed"
       ],
-      "cta": "I found a document",
+      "cta": "Declare or find a document",
       "sample": {
         "type": "National ID card",
         "name": "T•••••• E•••••",
@@ -131,7 +135,7 @@
   "tracker": {
     "eyebrow": "Prevention",
     "title": "A tracker to watch over the little ones",
-    "text": "A small ESP32 device sends the child's location. Parents set safe zones, and an SOS button triggers an alert instantly.",
+    "text": "A GPS device (ESP32) or a simple phone sends the child's position. Parents set safe zones; an SOS button triggers an immediate alert.",
     "features": [
       {
         "title": "Safe zones",
@@ -159,7 +163,8 @@
       "event1": "Arrived at school · 07:42",
       "event2": "Left home · 07:15",
       "mapLabel": "Map of the route from home to school, inside the safe zone"
-    }
+    },
+    "cta": "Open my tracker"
   },
   "ai": {
     "eyebrow": "AI assistants",
@@ -167,7 +172,7 @@
     "items": [
       {
         "title": "Assistant for parents",
-        "text": "A step-by-step guide, in French or English, to fill in a complete alert."
+        "text": "A step-by-step guide, in French or English, to fill in a complete report."
       },
       {
         "title": "Poster generator",
@@ -175,14 +180,16 @@
       },
       {
         "title": "Sighting analysis",
-        "text": "Groups sightings by place and time to guide the search."
+        "text": "Will group sightings by place and time to guide the search."
       }
     ],
     "chat": {
       "question": "My son didn't come home from school, what should I do?",
       "answer": "Let's stay calm. Tell me the time and place he was last seen, and I'll prepare the alert with you.",
       "languages": "Français · English"
-    }
+    },
+    "soon": "Coming soon",
+    "text": "In preparation: these assistants arrive in a future version."
   },
   "cta": {
     "title": "Every minute counts.",
@@ -192,7 +199,7 @@
     "emergency": "In immediate danger, call the police on 117."
   },
   "footer": {
-    "tagline": "Together, let's find our children faster.",
+    "tagline": "Together, We can safe lives.",
     "product": "Product",
     "urgent": "Emergency",
     "police": "Police: 117",
@@ -201,24 +208,52 @@
     "made": "Made in Cameroon"
   },
   "demo": {
-    "eyebrow": "Interactive demo",
-    "title": "This is what a SafeMe alert looks like",
-    "text": "A fictional example: the timer runs live, the alert zone shows on the map, and neighbours can report the child in one tap.",
-    "back": "Back to home"
-  },
-  "card": {
-    "demo": "Demo example",
-    "alert": "Alert",
-    "verified": "Verified",
-    "age": "{{count}} years old",
-    "lastSeen": "Last seen",
-    "missingFor": "Missing for",
-    "mapLabel": "Alert zone around the place where the child was last seen, with two sightings",
-    "radius": "Alert radius · 5 km",
-    "sightings": "Nearby sightings",
-    "sighting1": "Mokolo market · 25 min ago",
-    "sighting2": "Warda crossroads · 1 h ago",
-    "cta": "I saw her"
+    "page": {
+      "eyebrow": "Interactive demo",
+      "title": "This is what a SafeMe alert looks like",
+      "text": "A fictional example: the timer runs live, the alert zone shows on the map, and neighbours can report the child in one tap.",
+      "back": "Back to home"
+    },
+    "card": {
+      "demo": "Demo example",
+      "alert": "Alert",
+      "verified": "Verified",
+      "age": "{{count}} years old",
+      "lastSeen": "Last seen",
+      "missingFor": "Missing for",
+      "mapLabel": "Alert zone around the place where the child was last seen, with two sightings",
+      "radius": "Alert radius · 5 km",
+      "sightings": "Nearby sightings",
+      "sighting1": "Mokolo market · 25 min ago",
+      "sighting2": "Warda crossroads · 1 h ago",
+      "cta": "I saw her"
+    },
+    "tracker": {
+      "eyebrow": "GPS tracker demo · no hardware",
+      "title": "3 scenarios for the presentation",
+      "text": "Each scenario resets Junior's demo tracker and sends one GPS position every 2 seconds, exactly like the real device.",
+      "loginHint": "You must be logged in: the tracker map is private, for the parent only.",
+      "play": "Play",
+      "scenarios": {
+        "safe": {
+          "title": "All good",
+          "text": "Junior plays in the school yard. He stays in the safe zone: no alert."
+        },
+        "leaves-zone": {
+          "title": "He leaves the zone",
+          "text": "Junior walks out of the school. As soon as he passes 250 m, the parent gets an alert with a sound."
+        },
+        "disappeared": {
+          "title": "He has disappeared",
+          "text": "Junior leaves in a vehicle, presses SOS, then the signal stops. The parent reports him missing in one click."
+        }
+      },
+      "running": "\"{{name}}\" demo: point {{step}} / {{steps}}",
+      "finished": "\"{{name}}\" demo finished",
+      "replay": "Replay",
+      "other": "Other scenarios",
+      "seeDemo": "See the tracker demonstration"
+    }
   },
   "map": {
     "label": "Tile map of Cameroon, with demo alerts and sightings around the main cities.",
@@ -229,5 +264,672 @@
     "legendAlerts": "Active alerts",
     "legendSightings": "Sightings",
     "demo": "Demo data"
+  },
+  "app": {
+    "nav": {
+      "tracker": "My tracker",
+      "report": "Report",
+      "login": "Log in",
+      "logout": "Log out",
+      "home": "Home",
+      "admin": "Admin",
+      "alerts": "Alerts",
+      "documents": "Documents",
+      "follow": "Follow my case",
+      "feed": "Disappearances",
+      "mySpace": "My space"
+    },
+    "common": {
+      "loading": "Loading…",
+      "network": "The server does not answer. Check that the Laravel API is running (php artisan serve).",
+      "error": "Something went wrong.",
+      "fixFields": "Some information is missing or incorrect. Please fix the fields marked in orange.",
+      "tooMany": "Too many attempts. Please wait a few minutes and try again.",
+      "followCode": "Follow code",
+      "copy": "Copy",
+      "copied": "Copied",
+      "keepCode": "Keep this code: with your phone, it lets you follow your case.",
+      "optional": "(optional)",
+      "sending": "Sending…"
+    },
+    "login": {
+      "title": "Log in",
+      "text": "Log in to follow your child's GPS tracker.",
+      "email": "Email",
+      "password": "Password",
+      "submit": "Log in",
+      "wrong": "Wrong email or password.",
+      "tabLogin": "Log in",
+      "tabRegister": "Create an account",
+      "registerTitle": "Create a parent account",
+      "registerText": "Free. Add your children, link a SafeMe tracker, and raise an alert in one tap if needed.",
+      "name": "Full name",
+      "phone": "Phone (optional)",
+      "passwordRule": "At least 8 characters, with letters and numbers.",
+      "passwordConfirm": "Confirm the password",
+      "registerSubmit": "Create my account"
+    },
+    "tracker": {
+      "eyebrow": "GPS tracker · live",
+      "title": "Where is {{name}}?",
+      "empty": "No tracker on this account.",
+      "emptyHint": "No tracker is linked to your account yet. Registering a device will be done from this page.",
+      "battery": "Battery",
+      "lastSignal": "Last signal",
+      "never": "never",
+      "ago": "{{time}} ago",
+      "status": {
+        "safe": "Safe",
+        "outside": "Out of the safe zone",
+        "sos": "SOS pressed!",
+        "unknown": "Waiting for the first signal",
+        "offline": "Signal lost"
+      },
+      "statusText": {
+        "safe": "{{name}} is inside a safe zone.",
+        "outside": "{{name}} left the safe zone. Call them or go and get them.",
+        "sos": "{{name}} pressed the SOS button.",
+        "unknown": "The tracker has not sent any position yet.",
+        "offline": "No position for {{time}}. The last known position is on the map."
+      },
+      "alerts": "Alerts",
+      "noAlerts": "No alerts. All good.",
+      "alertType": {
+        "left_zone": "Left the \"{{zone}}\" zone",
+        "back_in_zone": "Came back to the \"{{zone}}\" zone",
+        "sos": "SOS button pressed"
+      },
+      "markRead": "Mark all as read",
+      "missingTitle": "Has your child disappeared?",
+      "missingText": "Create an alert with their last GPS position already filled in. The police verify it, then send it to people nearby.",
+      "missingButton": "My child has disappeared",
+      "notifyButton": "Turn on notifications",
+      "notifyOn": "Notifications on",
+      "notifTitle": "SafeMe: tracker alert",
+      "legendZone": "Safe zone",
+      "legendTrail": "Path",
+      "legendChild": "Child's position",
+      "camera": "Camera",
+      "noPhotos": "No photo yet. The device sends one every 2 minutes, and at once on SOS.",
+      "statusTextNoZone": "{{name}} is sending a position. Add a safe zone (school, home) to be warned when {{name}} leaves it."
+    },
+    "report": {
+      "eyebrow": "Report · no account",
+      "title": "Report a missing child",
+      "text": "No account needed. An officer calls you to verify before the alert goes public.",
+      "fromTracker": "Position and time filled in from the GPS tracker.",
+      "child": "The child",
+      "childName": "Child's name",
+      "childAge": "Age",
+      "childGender": "Gender",
+      "male": "Boy",
+      "female": "Girl",
+      "photo": "Recent photo",
+      "description": "Description (clothes, marks)",
+      "lastSeen": "Last seen",
+      "lastSeenAt": "Date and time",
+      "lastSeenPlace": "Place",
+      "mapHint": "Check the dot on the map. If it is in the wrong spot, click the right spot.",
+      "reporter": "You",
+      "reporterName": "Your name",
+      "reporterPhone": "Your phone (never published)",
+      "relationship": "Relationship to the child",
+      "parent": "Parent",
+      "guardian": "Legal guardian",
+      "documents": "Proof documents (you can add them later)",
+      "birthCertificate": "Birth certificate",
+      "guardianshipOrder": "Guardianship order",
+      "reporterId": "Your national ID",
+      "declaration": "I declare on my honour that this information is true.",
+      "submit": "Send the report",
+      "sending": "Sending…",
+      "successTitle": "Report received",
+      "successText": "An officer will call you to verify. Keep this code to follow your case:",
+      "missingDocs": "Documents still expected:",
+      "pickLocation": "Choose a place from the list (or click on the map).",
+      "addLater": "You can send them later from \"Follow my case\".",
+      "accountTitle": "You have an account:",
+      "accountText": "raise the alert from your child profile. It is faster and you follow everything in one place.",
+      "accountButton": "My children",
+      "noAccountTitle": "No account needed.",
+      "noAccountText": "You can report right now. With an account, you also link a tracker and follow the case in one place.",
+      "noAccountButton": "Create an account"
+    },
+    "files": {
+      "choose": "Choose a file",
+      "remove": "Remove",
+      "open": "Open",
+      "zoom": "Enlarge",
+      "close": "Close"
+    },
+    "places": {
+      "placeholder": "E.g. Marché Mokolo, Yaoundé",
+      "none": "No place found. You can keep your text and place the dot on the map."
+    },
+    "admin": {
+      "forbidden": "This page is for administrators only.",
+      "superAdmin": "Super admin",
+      "police": "Police / admin",
+      "cancel": "Cancel",
+      "menu": {
+        "label": "Admin menu",
+        "overview": "Overview",
+        "reports": "Reports",
+        "documents": "Found documents",
+        "users": "Accounts",
+        "comments": "Comments",
+        "devices": "Devices",
+        "audit": "Audit log"
+      },
+      "overview": {
+        "title": "Dashboard",
+        "pendingReports": "Reports to verify",
+        "activeAlerts": "Public alerts running",
+        "pendingMatches": "Document matches to validate",
+        "open": "Open",
+        "hint": "Priority: the reports to verify. Call the reporter, compare the proof documents, then publish or refuse the alert.",
+        "todo": "To do",
+        "situation": "Situation",
+        "tipsPending": "Tips to check",
+        "commentsFlagged": "Reported comments",
+        "foundMonth": "Children found (30 days)",
+        "devicesClaimed": "Devices in use",
+        "devicesOnline": "Devices online now"
+      },
+      "status": {
+        "pending": "To verify",
+        "approved": "Published",
+        "rejected": "Refused",
+        "found": "Found",
+        "closed": "Closed"
+      },
+      "reports": {
+        "title": "Reports",
+        "empty": "No reports here.",
+        "age": "{{age}} years old",
+        "documents": "Proof documents: {{count}}",
+        "back": "Back to the list"
+      },
+      "report": {
+        "status": "Status",
+        "rejectionReason": "Reason for refusal",
+        "proof": "Proof documents",
+        "missing": "Missing:",
+        "noDocuments": "No proof document sent.",
+        "lastSeenPoint": "Last known position",
+        "zone": "Search zone: {{km}} km (it grows with time)",
+        "sightings": "Sightings from citizens",
+        "noSightings": "No sightings yet.",
+        "reporter": "Reporter",
+        "callHint": "Call to verify their identity and their link to the child before publishing.",
+        "decision": "Decision",
+        "approve": "Publish the alert",
+        "reject": "Refuse",
+        "reason": "Reason (shown to the reporter)",
+        "found": "Child found",
+        "close": "Close",
+        "done": "Handled on {{date}} by {{name}}.",
+        "confirmApprove": "Publish this alert? Everyone will see it.",
+        "confirmFound": "Confirm the child has been found?",
+        "confirmClose": "Close this alert?",
+        "sightingPhoto": "Sighting photo",
+        "confirm": "Confirm",
+        "dismiss": "Dismiss",
+        "confirmSighting": "Confirm this sighting? The public search zone will move here."
+      },
+      "docType": {
+        "birth_certificate": "Birth certificate",
+        "reporter_id": "Reporter's national ID",
+        "guardianship_order": "Guardianship order",
+        "photo_with_child": "Photo with the child"
+      },
+      "sightingStatus": {
+        "pending": "to verify",
+        "confirmed": "confirmed",
+        "dismissed": "dismissed"
+      },
+      "documents": {
+        "title": "Lost and found documents",
+        "empty": "No matches here.",
+        "found": "Found",
+        "lost": "Declared lost",
+        "type": "Type",
+        "name": "Name",
+        "digits": "Last digits",
+        "where": "Place",
+        "when": "Date",
+        "person": "Found by",
+        "digitsMatch": "Same last digits",
+        "confirm": "Validate",
+        "reject": "Refuse",
+        "confirmConfirm": "Validate? Both people will see each other's number.",
+        "confirmReject": "Refuse this match?",
+        "returned": "Returned to owner",
+        "confirmReturned": "Was the document returned?",
+        "isReturned": "Document returned"
+      },
+      "matchStatus": {
+        "pending": "To validate",
+        "confirmed": "Validated",
+        "rejected": "Refused"
+      },
+      "docKind": {
+        "national_id": "National ID",
+        "passport": "Passport",
+        "birth_certificate": "Birth certificate",
+        "driving_licence": "Driving licence",
+        "diploma": "Diploma",
+        "student_card": "Student card",
+        "other": "Other"
+      },
+      "users": {
+        "title": "Accounts",
+        "create": "Create a police / admin account",
+        "fields": {
+          "name": "Name",
+          "email": "Email",
+          "phone": "Phone (optional)",
+          "password": "Password"
+        },
+        "passwordHint": "At least 12 characters, with letters and numbers. Hand it over in person, never by message.",
+        "created": "Account created: {{email}}",
+        "createButton": "Create the account",
+        "search": "Search a name or an email",
+        "role": "Role",
+        "allRoles": "All roles",
+        "promote": "Make admin",
+        "demote": "Remove admin",
+        "confirmPromote": "Give admin rights to {{name}}?",
+        "confirmDemote": "Remove {{name}}'s admin rights? They will be logged out.",
+        "suspend": "Suspend",
+        "restore": "Restore",
+        "suspended": "Suspended",
+        "confirmSuspend": "Suspend {{name}}? They are logged out everywhere and can no longer log in.",
+        "confirmRestore": "Restore the account of {{name}}?"
+      },
+      "roles": {
+        "super_admin": "Super admin",
+        "admin": "Admin / police",
+        "citizen": "Citizen"
+      },
+      "devices": {
+        "title": "Device fleet",
+        "all": "All",
+        "claimed": "In use",
+        "stock": "In stock",
+        "locked": "Locked",
+        "online": "online",
+        "inStock": "Not linked yet",
+        "search": "Search a serial (SM-...)",
+        "empty": "No device here.",
+        "serial": "Serial",
+        "owner": "Parent account",
+        "child": "Child",
+        "lastSignal": "Last signal",
+        "state": "State",
+        "actions": "Actions",
+        "lock": "Lock (stolen, abuse)",
+        "unlock": "Unlock",
+        "unpair": "Force unpair",
+        "resetClaim": "Clear the wrong codes",
+        "confirmUnpair": "Unpair {{serial}}? The history of the device will be deleted.",
+        "batchCount": "Number of devices",
+        "generate": "Generate a factory batch",
+        "batchHint": "Creates new devices with a serial, a secret (to flash) and a claim code (to print). The file downloads once: the secrets are never shown again.",
+        "confirmBatch": "Generate {{count}} new devices?",
+        "batchDone": "{{count}} devices created. Keep the CSV file in a safe place: it contains the device secrets.",
+        "downloadAgain": "Download again",
+        "batchSaved": "File saved, close",
+        "wrongCodes_one": "{{count}} wrong claim code",
+        "wrongCodes_other": "{{count}} wrong claim codes"
+      },
+      "comments": {
+        "title": "Comment moderation",
+        "flagged": "Reported",
+        "hidden": "Hidden",
+        "empty": "Nothing to moderate.",
+        "hide": "Hide",
+        "keep": "Keep (clear reports)",
+        "restore": "Show again"
+      },
+      "audit": {
+        "title": "Audit log",
+        "intro": "Every sensitive action: devices linked or unpaired, a child position viewed by an admin, factory batches, moderation.",
+        "empty": "No entry.",
+        "when": "When",
+        "who": "Who",
+        "action": "Action",
+        "subject": "Subject",
+        "filter": {
+          "all": "All",
+          "device": "Devices",
+          "tracker": "Positions viewed",
+          "comment": "Comments",
+          "devices": "Factory"
+        }
+      },
+      "device": {
+        "audited": "You are viewing the live position of a child. This view is recorded in the audit log."
+      }
+    },
+    "alerts": {
+      "eyebrow": "Verified alerts",
+      "title": "Children being searched for",
+      "text": "Every alert was verified by an officer. If you see one of these children, report it: your information goes to the police.",
+      "nearMe": "Near me ({{km}} km)",
+      "locating": "Locating…",
+      "showAll": "All of Cameroon",
+      "noLocation": "Your location is not available. The full list stays on screen.",
+      "none": "No active alerts.",
+      "noneNear": "No alert within {{km}} km.",
+      "zone": "Search zone: {{km}} km",
+      "distance": "{{km}} km away",
+      "notFound": "This alert does not exist or is no longer active.",
+      "back": "All alerts",
+      "badge": "Verified alert",
+      "share": "Share on WhatsApp",
+      "shareText": "SafeMe alert: {{name}} is missing. If you saw them:",
+      "confirmedSightings": "{{count}} confirmed sighting(s)",
+      "sawTitle": "I saw this child",
+      "sawText": "Say where and when. An officer checks it before updating the public map.",
+      "where": "Where?",
+      "when": "When?",
+      "note": "What you saw",
+      "notePlaceholder": "Clothes, direction, who was with them…",
+      "photo": "Photo (optional)",
+      "phone": "Your phone (optional, never published)",
+      "send": "Send the sighting",
+      "emergency": "Immediate danger? Call the police on 117.",
+      "sentTitle": "Thank you, sighting sent",
+      "sentText": "An officer will check it. If confirmed, the search zone will be updated.",
+      "privateTip": "Private: only the family and the police see your message."
+    },
+    "documents": {
+      "eyebrow": "Lost and found documents",
+      "title": "Return a document to its owner",
+      "text": "ID card, passport, diploma… SafeMe automatically matches found documents with loss declarations. An officer validates before contacts are shared.",
+      "foundTitle": "I found a document",
+      "foundText": "Give the type, the name written on it and where you found it. You keep the document until it is handed over.",
+      "foundCta": "Declare a found document",
+      "lostTitle": "I lost a document",
+      "lostText": "Declare the loss: as soon as someone finds it, the match is made automatically.",
+      "lostCta": "Declare a loss",
+      "searchTitle": "Search a found document",
+      "searchText": "Type the name written on the document. Names are shown masked to protect people.",
+      "searchButton": "Search",
+      "allTypes": "All types",
+      "nameTooShort": "Enter at least 3 letters of the name.",
+      "noResult": "No document found under this name yet.",
+      "declareLost": "Declare the loss",
+      "isItYours": "Is it yours?",
+      "back": "Lost and found documents",
+      "privacy": "Only the last digits of the number are asked: the full number is never stored. Your phone is shared only after an officer validates.",
+      "nameHint": "Write the name as on the document. Order and accents do not matter.",
+      "digitsHint": "The last 2 to 4 digits of the number, to avoid mixing up people with the same name.",
+      "foundIntro": "Thank you for helping. This information is used to find the owner.",
+      "lostIntro": "We let you know as soon as your document is reported found.",
+      "foundSubmit": "Declare the found document",
+      "lostSubmit": "Declare the loss",
+      "foundSuccessTitle": "Thank you, document saved",
+      "foundSuccessText": "When the owner is identified and validated by an officer, you will see their contact in \"Follow my case\".",
+      "lostSuccessTitle": "Declaration saved",
+      "lostSuccessText": "No matching document yet. Come back to \"Follow my case\" with your code.",
+      "lostSuccessMatch": "Good news: {{count}} matching document(s) already reported. An officer will check, then you will see the person's contact.",
+      "fields": {
+        "doc_type": "Document type",
+        "owner_name": "Name written on the document",
+        "number_last_digits": "Last digits of the number",
+        "found_city": "City",
+        "found_place": "Exact place",
+        "found_at": "Date",
+        "finder_name": "Your name",
+        "finder_phone": "Your phone",
+        "lost_city": "City where it was lost",
+        "owner_phone": "Your phone"
+      }
+    },
+    "follow": {
+      "eyebrow": "No account",
+      "title": "Follow my case",
+      "text": "Enter the follow code you received after sending, and the phone you gave.",
+      "types": {
+        "report": "Missing child",
+        "lost": "Lost document",
+        "found": "Found document"
+      },
+      "phone": "Your phone",
+      "see": "See my case",
+      "notFound": "No case matches this code and phone.",
+      "cta": "Follow my case",
+      "reportStatus": {
+        "pending": "Being verified",
+        "approved": "Alert published",
+        "rejected": "Report refused",
+        "found": "Child found",
+        "closed": "Case closed"
+      },
+      "reportStatusText": {
+        "pending": "An officer will call you to verify your identity and your link to the child.",
+        "approved": "The alert is visible on the public map. Citizens' sightings appear below.",
+        "rejected": "The reason is shown below. You can send a new report if needed.",
+        "found": "We are glad the child was found.",
+        "closed": "This case is closed."
+      },
+      "missingDocs": "Proof documents still expected",
+      "sendDocs": "Send the documents",
+      "noMatchLost": "No matching document has been reported yet.",
+      "noMatchFound": "The owner has not been identified yet.",
+      "finder": "Found by",
+      "owner": "Owner",
+      "matchStatus": {
+        "pending": "Possible match, being checked",
+        "confirmed": "Match validated",
+        "rejected": "Match dismissed"
+      },
+      "waitingAgent": "An officer is comparing the information. The contact will appear here after validation."
+    },
+    "me": {
+      "hello": "Hello {{name}}",
+      "menu": {
+        "label": "My family space",
+        "overview": "Overview",
+        "children": "My children",
+        "devices": "Devices",
+        "map": "Live map",
+        "alerts": "My alerts"
+      },
+      "state": {
+        "safe": "Safe",
+        "outside": "Out of zone",
+        "sos": "SOS",
+        "offline": "No signal",
+        "unknown": "No position yet"
+      },
+      "alertStatus": {
+        "pending": "Being checked",
+        "approved": "Public",
+        "rejected": "Refused",
+        "found": "Found",
+        "closed": "Closed"
+      },
+      "tipStatus": {
+        "pending": "Not checked yet",
+        "confirmed": "Confirmed by police",
+        "dismissed": "Dismissed"
+      },
+      "unread_one": "{{count}} new alert from a device. Open the live map.",
+      "unread_other": "{{count}} new alerts from your devices. Open the live map.",
+      "age_one": "{{count}} year old",
+      "age_other": "{{count}} years old",
+      "noDevice": "No tracker for this child yet.",
+      "openMap": "Live map",
+      "activeAlert": "Disappearance alert",
+      "raiseAlert": "Report missing",
+      "save": "Save",
+      "cancel": "Cancel",
+      "empty": {
+        "title": "Welcome to your family space",
+        "step1": "Add a profile for each child (name, photo, birth date).",
+        "step2": "Link a SafeMe tracker with the code on the sticker in its box.",
+        "step3": "Draw safe zones (school, home): you are warned as soon as your child leaves them."
+      },
+      "children": {
+        "title": "My children",
+        "add": "Add a child",
+        "edit": "Edit {{name}}",
+        "delete": "Delete {{name}}",
+        "confirmDelete": "Delete the profile of {{name}}? This cannot be undone.",
+        "name": "Full name",
+        "birthDate": "Date of birth",
+        "photo": "Recent photo",
+        "photoHint": "A clear, recent face photo. It stays private until you raise an alert.",
+        "description": "Distinctive signs",
+        "descriptionHint": "Scars, glasses, habits, health conditions…",
+        "empty": "No child profile yet. Add your first child to start.",
+        "devices_one": "{{count}} device",
+        "devices_other": "{{count}} devices"
+      },
+      "devices": {
+        "title": "My devices",
+        "claimTitle": "Link a tracker",
+        "claimHint": "Type the serial number printed on the device and the claim code from the sticker in the box. Once linked, only you can see its position.",
+        "needChild": "Add a child profile first:",
+        "serial": "Serial number",
+        "claimCode": "Claim code",
+        "child": "Worn by",
+        "claimButton": "Link this device",
+        "claimed": "Device linked. Its position appears as soon as it sends a GPS point.",
+        "empty": "No device linked yet.",
+        "demo": "Demo device",
+        "lastSignal": "Last signal",
+        "zones_one": "{{count}} safe zone",
+        "zones_other": "{{count}} safe zones",
+        "mapAndZones": "Map & safe zones",
+        "rotate": "New secret",
+        "unpair": "Unpair",
+        "confirmRotate": "Generate a new secret? The device stops sending data until you flash the new secret into it.",
+        "confirmUnpair": "Unpair this device? Its whole history, photos and safe zones will be deleted.",
+        "newSecret": "New secret for {{serial}}. Copy it into the device configuration now: it will never be shown again.",
+        "secretSaved": "I saved it",
+        "scan": "Scan the QR code",
+        "scanHint": "Point the camera at the QR code on the sticker in the box.",
+        "scanNoCamera": "Camera not available: type the serial and the code instead.",
+        "scanWrong": "This QR code is not a SafeMe device sticker."
+      },
+      "alertForm": {
+        "title": "Report my child missing",
+        "fromProfile": "Name, photo and age come from the profile.",
+        "needPhoto": "Add a photo to the child profile first: it is the most useful information for the search.",
+        "placeHint": "Market, school, neighbourhood…",
+        "mapLabel": "Last known position (click on the map)",
+        "descriptionHint": "Clothes worn that day, who was with them…",
+        "phone": "Phone number for the police",
+        "declaration": "I declare that this information is true. A false report is an offence.",
+        "review": "An officer checks every alert before it is published. You will see its status in \"My alerts\".",
+        "submit": "Send the alert"
+      },
+      "alerts": {
+        "title": "My alerts",
+        "created": "Alert sent. An officer is checking it.",
+        "empty": "You have not raised any alert.",
+        "tips_one": "{{count}} tip",
+        "tips_other": "{{count}} tips",
+        "comments_one": "{{count}} comment",
+        "comments_other": "{{count}} comments",
+        "explain": {
+          "pending": "An officer is checking the alert. It is not public yet.",
+          "approved": "The alert is public in the feed. People nearby can send you private tips.",
+          "rejected": "The alert was refused.",
+          "found": "Your child was found. The alert left the feed.",
+          "closed": "The alert is closed."
+        },
+        "seePublic": "See the public page",
+        "found": "My child is found",
+        "close": "Cancel the alert",
+        "confirmFound": "Confirm that {{name}} is found and safe? The alert will leave the feed.",
+        "confirmClose": "Cancel this alert?",
+        "tipsTitle": "Private tips",
+        "tipsPrivate": "Only you and the police see these messages.",
+        "noTips": "No tip yet.",
+        "seeOnMap": "See on the map"
+      }
+    },
+    "zones": {
+      "title": "Safe zones",
+      "add": "Add",
+      "empty": "No safe zone yet. Add the school and home: you are warned when your child leaves them.",
+      "name": "Name",
+      "namePlaceholder": "School, home, grandma…",
+      "radius": "Radius",
+      "pick": "Centre of the zone (click on the map)",
+      "delete": "Delete {{name}}",
+      "confirmDelete": "Delete the zone \"{{name}}\"?"
+    },
+    "feed": {
+      "title": "Missing children",
+      "intro": "Every alert here was verified by the police. Look carefully, share, and send a private tip if you saw a child.",
+      "empty": "No active alert right now. Good news.",
+      "end": "You saw every alert.",
+      "missing": "Missing",
+      "found": "Found",
+      "foundText": "This child was found safe. Thank you for sharing.",
+      "lastSeen": "Last seen at",
+      "unknownPlace": "unknown place",
+      "photoAlt": "Photo of {{name}}",
+      "share": "Share",
+      "copied": "Link copied",
+      "help": "I can help",
+      "details": "Details",
+      "back": "Back to the feed",
+      "shareTitle": "SafeMe: missing child",
+      "shareText": "Missing child: {{name}}, last seen at {{place}}. Please look and share.",
+      "views": "View",
+      "viewList": "List",
+      "viewMap": "Map"
+    },
+    "comments": {
+      "title": "Comments",
+      "warning": "Comments are public. If you saw this child, do NOT write it here: use the private tip form, only the family and the police see it.",
+      "placeholder": "A word of support, where you shared the alert…",
+      "send": "Publish",
+      "login": "Log in to comment",
+      "empty": "No comment yet.",
+      "more": "Show more comments",
+      "delete": "Delete my comment",
+      "confirmDelete": "Delete your comment?",
+      "flag": "Report this comment",
+      "flagged": "Reported, thank you"
+    },
+    "steps": {
+      "label": "Progress of the case",
+      "received": "Received",
+      "public": "Public",
+      "found": "Found",
+      "hint": {
+        "received": "An officer is checking it. Not public yet.",
+        "public": "In the feed: people can send tips.",
+        "found": "Child found."
+      },
+      "end": {
+        "rejected": "Refused by the police",
+        "closed": "Cancelled"
+      }
+    },
+    "poster": {
+      "open": "Share the poster",
+      "title": "Poster to share",
+      "alt": "Missing child poster for {{name}}",
+      "drawing": "Making the poster…",
+      "hint": "Share it on WhatsApp, Facebook, in your groups. The QR code and the link open the page where anyone can send what they know in 2 taps.",
+      "share": "Share (WhatsApp, Facebook…)",
+      "download": "Download",
+      "copy": "Copy the text",
+      "missing": "Missing child",
+      "verified": "Alert verified by the police",
+      "lastSeen": "Last seen",
+      "cta": "Seen this child? Scan the code",
+      "police": "Emergency: Police 117",
+      "caption": "MISSING CHILD: {{name}}, {{age}} years old. Last seen at {{place}}, {{date}}. If you saw this child or know anything, tap here (2 taps, private): {{url}} Please share."
+    }
   }
 }

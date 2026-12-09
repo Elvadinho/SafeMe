@@ -46,5 +46,10 @@ class RouteServiceProvider extends ServiceProvider
     protected function mapApiRoutes(): void
     {
         Route::middleware('api')->prefix('api')->name('api.')->group(module_path($this->name, '/routes/api.php'));
+
+        // The presentation demo: only when TRACKER_DEMO=true (see routes/demo.php)
+        if (config('safeme.tracker.demo_enabled')) {
+            Route::middleware('api')->prefix('api')->name('api.')->group(module_path($this->name, '/routes/demo.php'));
+        }
     }
 }

@@ -1,7 +1,9 @@
 import { useTranslation } from 'react-i18next'
 import { BatteryMedium, MapPinned, Navigation, ShieldCheck, Siren, type LucideIcon } from 'lucide-react'
+import ButtonLink from './ButtonLink'
 import Reveal from './Reveal'
 import SectionHeading from './SectionHeading'
+import { withBase } from '../../utils/withBase'
 
 const FEATURE_ICONS: LucideIcon[] = [ShieldCheck, Siren, Navigation]
 const BATTERY_PERCENT = 78
@@ -125,6 +127,13 @@ export default function Tracker() {
               )
             })}
           </ul>
+
+          <Reveal delay={300} className="mt-8">
+            <ButtonLink href={withBase('/tracker')} variant="onDark" size="lg">
+              <Navigation className="size-5" aria-hidden="true" />
+              {t('tracker.cta')}
+            </ButtonLink>
+          </Reveal>
         </div>
 
         <Reveal delay={150}>

@@ -30,6 +30,8 @@ class AuthService
             ]);
         }
 
+        abort_if($user->suspended_at !== null, 403, __('This account is suspended. Contact SafeMe.'));
+
         return [$user, $this->createToken($user)];
     }
 

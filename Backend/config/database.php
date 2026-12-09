@@ -96,6 +96,9 @@ return [
             'prefix' => '',
             'prefix_indexes' => true,
             'search_path' => 'public',
+            // The DB session must use the SAME timezone as the app (UTC). Otherwise a server set to
+            // Africa/Lagos (UTC+1) shifts every saved time by one hour ("signal lost 1 h ago").
+            'timezone' => 'UTC',
             'sslmode' => env('DB_SSLMODE', 'prefer'),
         ],
 

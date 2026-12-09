@@ -13,7 +13,11 @@ export default function AiAssistants() {
     <section id="ai" aria-labelledby="ai-title" className="bg-white py-20 md:py-28">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <Reveal>
-          <SectionHeading id="ai-title" eyebrow={t('ai.eyebrow')} title={t('ai.title')} />
+          {/* Not built yet: said clearly, so the page only promises what exists */}
+          <span className="label-mono mb-4 inline-block rounded-md border-2 border-teal-deep bg-amber px-2 py-1 text-[0.7rem] text-teal-deep">
+            {t('ai.soon')}
+          </span>
+          <SectionHeading id="ai-title" eyebrow={t('ai.eyebrow')} title={t('ai.title')} text={t('ai.text')} />
         </Reveal>
 
         <div className="mt-14 grid items-stretch gap-8 lg:grid-cols-[1.15fr_1fr]">
@@ -43,6 +47,7 @@ export default function AiAssistants() {
                       <Icon className="size-6" aria-hidden="true" />
                     </span>
                     <div>
+                      <p className="label-mono text-[0.65rem] text-amber-deep">{t('ai.soon')}</p>
                       <h3 className="text-2xl text-teal-deep">{item.title}</h3>
                       <p className="mt-1 text-pretty">{item.text}</p>
                     </div>

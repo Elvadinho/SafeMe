@@ -39,6 +39,12 @@ class AlertController extends Controller
         return response()->json(['data' => $alerts]);
     }
 
+    /** GET /api/v1/feed?cursor=...  The social feed: 10 alerts per page, newest first. */
+    public function feed(): JsonResponse
+    {
+        return response()->json($this->reports->feed());
+    }
+
     /** GET /api/v1/alerts/{report} */
     public function show(MissingReport $report): JsonResponse
     {
@@ -52,12 +58,15 @@ class AlertController extends Controller
      */
     public function photo(Request $request, MissingReport $report): StreamedResponse
     {
-        $canSee = $report->status->isPublic() || $request->user('sanctum')?->canModerate();
+        $user = $request->user('sanctum');
+        $recentlyFound = $report->status->value === 'found' && $report->resolved_at?->gt(now()->subDay());
+        $canSee = $report->status->isPublic() || $recentlyFound || $user?->canModerate() || $report->isOwnedBy($user);
 
         abort_unless($canSee, 404);
 
         return Storage::disk(config('safeme.disk'))->response($report->child_photo_path, null, [
-            'Cache-Control' => 'private, max-age=300',
+            'Cache-Control'          => 'private, max-age=300',
+            'X-Content-Type-Options' => 'nosniff',
         ]);
     }
 

@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { BadgeCheck, Eye, MapPin } from 'lucide-react'
-import { formatDuration } from '../../utils/formatDuration'
+import { formatDuration } from '../utils/formatDuration'
 import AlertRadiusMap from './AlertRadiusMap'
 
 // Demo: pretend the child disappeared 2h14 before the page opened
@@ -25,7 +25,7 @@ export default function AlertCard() {
 
   return (
     <div className="mx-auto w-full max-w-md lg:mr-0">
-      <p className="mb-2 text-right text-xs font-medium text-muted">{t('card.demo')}</p>
+      <p className="mb-2 text-right text-xs font-medium text-muted">{t('demo.card.demo')}</p>
 
       <article className="rounded-2xl border border-line bg-white p-5 shadow-xl shadow-slate-900/[0.06] sm:p-6">
         {/* Header: alert badge + verified badge */}
@@ -35,11 +35,11 @@ export default function AlertCard() {
               className="size-2 animate-pulse rounded-full bg-urgent motion-reduce:animate-none"
               aria-hidden="true"
             />
-            {t('card.alert')}
+            {t('demo.card.alert')}
           </span>
           <span className="inline-flex items-center gap-1 text-xs font-semibold text-safe">
             <BadgeCheck className="size-4" aria-hidden="true" />
-            {t('card.verified')}
+            {t('demo.card.verified')}
           </span>
         </div>
 
@@ -53,41 +53,41 @@ export default function AlertCard() {
           </div>
           <div>
             <h2 className="text-xl font-bold text-ink">Amina N.</h2>
-            <p className="text-sm">{t('card.age', { count: 7 })}</p>
+            <p className="text-sm">{t('demo.card.age', { count: 7 })}</p>
           </div>
         </div>
 
         {/* Key facts. <dl> = "description list": a term (dt) + its value (dd) */}
         <dl className="mt-5 grid grid-cols-2 gap-4 rounded-xl bg-surface-alt p-4">
           <div>
-            <dt className="text-xs text-muted">{t('card.lastSeen')}</dt>
+            <dt className="text-xs text-muted">{t('demo.card.lastSeen')}</dt>
             <dd className="mt-1 flex items-center gap-1 text-sm font-semibold text-ink">
               <MapPin className="size-4 shrink-0 text-primary" aria-hidden="true" />
               Mokolo, Yaoundé
             </dd>
           </div>
           <div>
-            <dt className="text-xs text-muted">{t('card.missingFor')}</dt>
+            <dt className="text-xs text-muted">{t('demo.card.missingFor')}</dt>
             {/* tabular-nums: all digits same width → the timer doesn't wiggle */}
             <dd className="mt-1 font-mono text-lg font-bold tabular-nums text-urgent">{elapsed}</dd>
           </div>
         </dl>
 
         <div className="mt-4">
-          <AlertRadiusMap label={t('card.mapLabel')} radiusLabel={t('card.radius')} />
+          <AlertRadiusMap label={t('demo.card.mapLabel')} radiusLabel={t('demo.card.radius')} />
         </div>
 
         <h3 className="mt-5 text-xs font-semibold uppercase tracking-wide text-muted">
-          {t('card.sightings')}
+          {t('demo.card.sightings')}
         </h3>
         <ul className="mt-2 space-y-2 text-sm">
           <li className="flex items-center gap-2">
             <Eye className="size-4 shrink-0 text-primary" aria-hidden="true" />
-            {t('card.sighting1')}
+            {t('demo.card.sighting1')}
           </li>
           <li className="flex items-center gap-2">
             <Eye className="size-4 shrink-0 text-primary" aria-hidden="true" />
-            {t('card.sighting2')}
+            {t('demo.card.sighting2')}
           </li>
         </ul>
 
@@ -95,7 +95,7 @@ export default function AlertCard() {
           type="button"
           className="mt-5 h-11 w-full rounded-lg bg-primary text-sm font-semibold text-white transition-[transform,background-color] duration-150 hover:bg-primary-hover active:scale-[0.98] motion-reduce:active:scale-100"
         >
-          {t('card.cta')}
+          {t('demo.card.cta')}
         </button>
       </article>
     </div>

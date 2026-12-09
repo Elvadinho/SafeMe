@@ -66,7 +66,7 @@ export default function Navbar() {
           {/* the wrapper hides it on phones: putting "hidden" on ButtonLink itself
               would clash with its own "inline-flex" class (and inline-flex wins) */}
           <div className="hidden sm:block">
-            <ButtonLink href={withBase('/#report')}>
+            <ButtonLink href={withBase('/report')}>
               <Siren className="size-4" aria-hidden="true" />
               {t('nav.report')}
             </ButtonLink>
@@ -108,7 +108,7 @@ export default function Navbar() {
           </nav>
           <div className="mt-3 flex items-center justify-between gap-3 sm:hidden">
             <LanguageSwitcher tone="dark" />
-            <ButtonLink href={withBase('/#report')} onClick={() => setIsOpen(false)}>
+            <ButtonLink href={withBase('/report')} onClick={() => setIsOpen(false)}>
               <Siren className="size-4" aria-hidden="true" />
               {t('nav.report')}
             </ButtonLink>

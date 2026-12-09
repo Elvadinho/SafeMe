@@ -1,3 +1,4 @@
+import { withBase } from '../../utils/withBase'
 import { useTranslation } from 'react-i18next'
 import { ArrowRight, Check, FileText, MapPin, Siren, UserRound } from 'lucide-react'
 import ButtonLink from './ButtonLink'
@@ -48,7 +49,7 @@ export default function Modules() {
               <p className="mb-8 mt-4 max-w-md text-lg text-pretty">{t('modules.children.text')}</p>
               <FeatureList items={t('modules.children.features', { returnObjects: true })} tone="dark" />
               <div className="mt-auto pt-10">
-                <ButtonLink href="#report" size="lg">
+                <ButtonLink href={withBase('/report')} size="lg">
                   <Siren className="size-5" aria-hidden="true" />
                   {t('modules.children.cta')}
                 </ButtonLink>
@@ -93,7 +94,7 @@ export default function Modules() {
 
               <FeatureList items={t('modules.documents.features', { returnObjects: true })} tone="light" />
               <div className="mt-auto pt-10">
-                <ButtonLink href="#report" variant="secondary" size="lg">
+                <ButtonLink href={withBase('/documents')} variant="secondary" size="lg">
                   {t('modules.documents.cta')}
                   <ArrowRight className="size-5" aria-hidden="true" />
                 </ButtonLink>

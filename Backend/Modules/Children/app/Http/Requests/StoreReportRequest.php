@@ -61,12 +61,6 @@ class StoreReportRequest extends FormRequest
         ];
     }
 
-    public function messages(): array
-    {
-        return [
-            'reporter_phone.regex'  => 'Enter a valid Cameroon number, e.g. 6 90 00 00 00.',
-            'last_seen_lat.between' => 'The location must be inside Cameroon.',
-            'last_seen_lng.between' => 'The location must be inside Cameroon.',
-        ];
-    }
+    // The clearer messages (phone, "inside Cameroon") are in lang/fr and lang/en validation.php,
+    // so they follow the visitor's language.
 }

@@ -66,6 +66,55 @@ A parent needs `birth_certificate` + `reporter_id`. A guardian needs `guardiansh
 
 Allowed status changes: `pending → approved | rejected`, `approved → found | closed`. Anything else answers **409**.
 
+## IoT tracker (GPS worn by the child)
+
+**The device** (ESP32, phone, or the demo command), no user account:
+
+| Method | URL | Header | Body |
+|---|---|---|---|
+| POST | `/tracker/locations` | `X-Device-Token: <token>` | lat, lng, battery?, sos?, recorded_at? → `{ ok, alerts }` |
+
+**The parent** (logged in):
+
+| Method | URL | Notes |
+|---|---|---|
+| GET | `/my/trackers` | my trackers + status |
+| POST | `/my/trackers` | child_name, zone?{name, lat, lng, radius_m} → `device_token` (shown **once**) |
+| GET | `/my/trackers/{public_id}` | live map: status (`safe`/`outside`/`sos`/`unknown`), is_online, zones, trail, alerts |
+| POST | `/my/trackers/{public_id}/zones` | name, lat, lng, radius_m (50–5000) |
+| POST | `/my/trackers/{public_id}/alerts/read` | |
+
+Alerts are created only on a **change**: `left_zone` (inside → outside), `back_in_zone`, `sos`.
+No point for `TRACKER_OFFLINE_AFTER_SECONDS` (default 60) → `is_online: false` ("signal lost").
+
+### The presentation demo (separate, removable)
+
+Switch it off without deleting anything: `TRACKER_DEMO=false` (Backend `.env`) and `VITE_DEMO=false` (Frontend `.env` / Vercel).
+
+**Remove the demo for good** (about 2 minutes):
+1. Backend: delete `Modules/Children/app/Demo/`, `Modules/Children/routes/demo.php`, `Modules/Children/tests/Feature/TrackerDemoTest.php`.
+2. Backend: remove the `TrackerDemoCommand` line in `ChildrenServiceProvider::$commands`, the `demo.php` block in `Providers/RouteServiceProvider.php`, and `demo_enabled` in `config/safeme.php`.
+3. Frontend: delete `src/demo/`, then let `npx tsc -b` list the lines to remove (the `DEMO_ENABLED` / `DemoBanner` / `useDemoPlayer` uses in `App.tsx`, `AppLayout.tsx`, `TrackerPage.tsx`, `Hero.tsx`, `navLinks.ts`).
+4. Frontend: delete the `demo` block in `src/locales/fr.json` and `en.json`.
+
+**Demo page of the app** (`/demo` → "Lancer"): the browser plays the scenario on the parent's own demo tracker.
+
+| Method | URL | Notes |
+|---|---|---|
+| POST | `/my/demo/{scenario}/start` | resets the demo tracker → `{ tracker_id, steps }` |
+| POST | `/my/trackers/{tracker}/demo/{scenario}/steps/{index}` | sends point `index` (0 … steps-1) |
+
+Scenarios: `safe`, `leaves-zone`, `disappeared`. Only on your own demo tracker. Turn off with `TRACKER_DEMO=false`.
+
+**Same demo from a terminal** (plays the device, one point every 2 s):
+
+```bash
+php artisan safeme:tracker-demo safe          # stays at school
+php artisan safeme:tracker-demo leaves-zone   # walks out → parent alerted
+php artisan safeme:tracker-demo disappeared   # vehicle, SOS, then signal lost
+# option: --email=parent@example.com (default: the super admin)
+```
+
 ## Lost & found documents
 
 | Method | URL | Who | Body |
@@ -103,3 +152,46 @@ php artisan db:seed      # creates the super admin from SUPER_ADMIN_* in .env
 php artisan serve
 php artisan test         # 36 tests
 ```
+
+---
+
+## Devices at scale: identity, ownership, security (2026-11-30)
+
+**Model.** Parent account → child profiles (`children`) → trackers (`tracker_devices.child_id`).
+A device belongs to exactly one parent. Every `/my/*` route only reaches the data of the
+logged-in parent: anything else answers **404** (we never confirm that it exists).
+
+**Device lifecycle**
+
+| Step | Who | Endpoint |
+|---|---|---|
+| Factory batch: serial + secret + claim code (shown ONCE, CSV) | super admin | `POST /admin/devices/batch {count}` |
+| Claim with the sticker code, for one of MY children | parent | `POST /my/trackers/claim {serial, claim_code, child_id}` |
+| Send GPS / photo | device | `POST /tracker/locations`, `POST /tracker/photos` with headers `X-Device-Serial` + `X-Device-Token` |
+| Give to another child / unpair (wipes history) / new secret | parent | `PATCH`, `DELETE /my/trackers/{id}`, `POST /my/trackers/{id}/rotate-token` |
+| Lock, force-unpair, unblock claiming, live view (audited) | admin | `/admin/devices/{id}/lock|unlock|unpair|reset-claim`, `GET /admin/devices/{id}` |
+
+Security rules:
+- Only SHA-256 hashes of the device secret and claim code are stored; comparisons use `hash_equals`.
+- Unknown serial and wrong secret give the same 401. Unclaimed or locked device: 403, nothing stored.
+- Claim: 5 tries/min per user, and the device locks after 10 wrong codes (admin unlocks it).
+- Device rate limit: 60/min per serial AND 600/min per IP (fake-serial floods).
+- Device photos are re-encoded with GD (metadata and hidden bytes dropped), max 300 KB / 2048 px, served with `nosniff`.
+- `audit_logs`: device claimed / unpaired / secret rotated / locked, factory batches, admin viewing a position, comment moderation. Super admin: `GET /admin/audit-logs`.
+- GPS history older than `TRACKER_HISTORY_DAYS` (30) is deleted nightly; expired Sanctum tokens too (`php artisan schedule:run` every minute in cron).
+- CORS: only the origins in `FRONTEND_URL` (comma separated). Demo routes: off unless `TRACKER_DEMO=true`.
+- Production: devices MUST use https (`API_ROOT_CA` in the firmware config).
+
+## Parent space
+
+- `GET|POST /my/children`, `GET /my/children/{id}`, `POST /my/children/{id}/update` (multipart), `DELETE /my/children/{id}`, `GET /my/children/{id}/photo`
+- `POST /my/children/{id}/alerts`: alert from the profile (photo copied), stays **pending** until an admin approves. One active alert per child.
+- `GET /my/alerts`, `GET /my/alerts/{id}` (with ALL private tips), `POST /my/alerts/{id}/found|close`, `GET /my/alerts/{id}/tips/{sighting}/photo`
+- Safe zones: `POST|PUT|DELETE /my/trackers/{id}/zones[/{zone}]` (max 10 per device)
+
+## Public feed and comments
+
+- `GET /feed?cursor=...`: approved alerts, 10 per page (cursor pagination), plus children found in the last 24 h.
+- `GET /alerts/{id}/comments?cursor=...` (public), `POST /alerts/{id}/comments {body}` (account, 6/min), `DELETE /comments/{id}` (own), `POST /comments/{id}/flag` (3 flags = hidden until review).
+- Tips (`POST /alerts/{id}/sightings`) stay PRIVATE: only the alert owner and the police see them.
+- Admin: `GET /admin/stats`, `GET /admin/comments?filter=flagged|hidden`, `POST /admin/comments/{id}/hide|restore`.

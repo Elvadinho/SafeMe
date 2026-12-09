@@ -34,7 +34,7 @@ use Modules\Children\Enums\ReportStatus;
   'relationship',
 ])]
 // Never sent in JSON by default. Admin screens call makeVisible() when they need them.
-#[Hidden(['id', 'reporter_name', 'reporter_phone', 'reviewed_by', 'child_photo_path', 'rejection_reason', 'deleted_at'])]
+#[Hidden(['id', 'user_id', 'child_id', 'reporter_name', 'reporter_phone', 'reviewed_by', 'child_photo_path', 'rejection_reason', 'deleted_at'])]
 class MissingReport extends Model
 {
   use HasUuids, SoftDeletes;
@@ -58,6 +58,8 @@ class MissingReport extends Model
       'last_seen_lat' => 'decimal:7',
       'last_seen_lng' => 'decimal:7',
       'child_age'     => 'integer',
+      'user_id'       => 'integer',
+      'child_id'      => 'integer',
     ];
   }
 
@@ -82,6 +84,26 @@ class MissingReport extends Model
   public function sightings(): HasMany
   {
     return $this->hasMany(Sighting::class);
+  }
+
+  public function owner(): BelongsTo
+  {
+    return $this->belongsTo(User::class, 'user_id');
+  }
+
+  public function child(): BelongsTo
+  {
+    return $this->belongsTo(Child::class);
+  }
+
+  public function comments(): HasMany
+  {
+    return $this->hasMany(ReportComment::class);
+  }
+
+  public function isOwnedBy(?User $user): bool
+  {
+    return $user !== null && $this->user_id !== null && $this->user_id === (int) $user->id;
   }
 
   public function reviewer(): BelongsTo

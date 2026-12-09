@@ -18,6 +18,14 @@ class Sighting extends Model
     'status' => 'pending',
   ];
 
+  /** The photo path stays hidden; the screens only need to know there is one. */
+  protected $appends = ['has_photo'];
+
+  protected function hasPhoto(): \Illuminate\Database\Eloquent\Casts\Attribute
+  {
+    return \Illuminate\Database\Eloquent\Casts\Attribute::get(fn () => $this->photo_path !== null);
+  }
+
   protected function casts(): array
   {
     return [

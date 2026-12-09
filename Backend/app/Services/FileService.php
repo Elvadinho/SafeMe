@@ -22,7 +22,16 @@ class FileService
      */
     public function storePhoto(UploadedFile $file, string $folder): string
     {
-        $image = @imagecreatefromstring((string) file_get_contents($file->getRealPath()));
+        return $this->storeJpegBytes((string) file_get_contents($file->getRealPath()), $folder);
+    }
+
+    /**
+     * Same as storePhoto, for raw image bytes (the tracker camera sends the JPEG as the body).
+     * The image is decoded and re-encoded: anything hidden in the file is dropped.
+     */
+    public function storeJpegBytes(string $bytes, string $folder): string
+    {
+        $image = @imagecreatefromstring($bytes);
 
         if ($image === false) {
             throw new RuntimeException('The uploaded file is not a readable image.');

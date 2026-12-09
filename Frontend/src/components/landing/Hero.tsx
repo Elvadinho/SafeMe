@@ -1,8 +1,9 @@
 import type { CSSProperties } from 'react'
 import { useTranslation } from 'react-i18next'
-import { PlayCircle, Siren } from 'lucide-react'
+import { Bell, PlayCircle, Siren } from 'lucide-react'
 import ButtonLink from './ButtonLink'
 import CameroonMap from './CameroonMap'
+import { DEMO_ENABLED } from '../../demo/config'
 import { withBase } from '../../utils/withBase'
 
 // Each block of the hero fades up one after the other on page load
@@ -39,15 +40,22 @@ export default function Hero() {
             className="mt-9 flex animate-fade-up flex-col justify-center gap-4 sm:flex-row lg:justify-start"
             style={enter(240)}
           >
-            <ButtonLink href="#report" size="lg">
+            <ButtonLink href={withBase('/report')} size="lg">
               <Siren className="size-5" aria-hidden="true" />
               {t('hero.ctaReport')}
             </ButtonLink>
-            <ButtonLink href={withBase('/demo')} variant="onDark" size="lg">
-              <PlayCircle className="size-5" aria-hidden="true" />
-              {t('hero.ctaDemo')}
+            <ButtonLink href={withBase('/alerts')} variant="onDark" size="lg">
+              <Bell className="size-5" aria-hidden="true" />
+              {t('hero.ctaAlerts')}
             </ButtonLink>
           </div>
+          {/* PRESENTATION DEMO link (hidden with VITE_DEMO=false) */}
+          {DEMO_ENABLED && (
+            <a href={withBase('/demo')} className="label-mono mt-5 inline-flex animate-fade-up items-center gap-2 text-white/80 underline underline-offset-4 hover:text-amber" style={enter(300)}>
+              <PlayCircle className="size-4" aria-hidden="true" />
+              {t('hero.ctaDemo')}
+            </a>
+          )}
         </div>
 
         <div className="animate-fade-up" style={enter(200)}>

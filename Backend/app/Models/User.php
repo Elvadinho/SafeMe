@@ -24,6 +24,7 @@ class User extends Authenticatable
     {
         return [
             'email_verified_at' => 'datetime',
+            'suspended_at'      => 'datetime',
             'password' => 'hashed',
             'role' => UserRole::class, // "admin" in DB  <->  UserRole::Admin in PHP
         ];
@@ -36,6 +37,7 @@ class User extends Authenticatable
 
     public function canModerate(): bool
     {
-        return $this->role->canModerate();
+        // null-safe: a User object created in PHP has no role until it is reloaded from the DB
+        return $this->role?->canModerate() ?? false;
     }
 }

@@ -47,6 +47,24 @@ class AuthTest extends TestCase
     }
 
     #[Test]
+    public function errors_are_in_the_language_of_the_visitor(): void
+    {
+        $this->withHeader('Accept-Language', 'fr')->postJson('/api/v1/auth/register', [])
+            ->assertJsonPath('errors.name.0', 'Le nom est obligatoire.');
+
+        $this->withHeader('Accept-Language', 'en')->postJson('/api/v1/auth/register', [])
+            ->assertJsonPath('errors.name.0', 'The name field is required.');
+
+        // Module routes too (Children), with the clearer phone message in both languages
+        $this->withHeader('Accept-Language', 'fr-FR,fr;q=0.9')->postJson('/api/v1/reports', ['reporter_phone' => '12345'])
+            ->assertJsonPath('errors.reporter_phone.0', 'Entrez un numéro camerounais valide, par exemple 6 90 00 00 00.')
+            ->assertJsonPath('errors.child_photo.0', 'La photo est obligatoire.');
+
+        $this->withHeader('Accept-Language', 'en')->postJson('/api/v1/reports', ['reporter_phone' => '12345'])
+            ->assertJsonPath('errors.reporter_phone.0', 'Enter a valid Cameroon number, e.g. 6 90 00 00 00.');
+    }
+
+    #[Test]
     public function a_wrong_password_is_refused(): void
     {
         User::factory()->create(['email' => 'marie@example.com', 'password' => 'secret123']);

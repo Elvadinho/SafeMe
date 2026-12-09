@@ -5,7 +5,12 @@ namespace Modules\Children\Services;
 use App\Models\User;
 use App\Services\FileService;
 use App\Support\Geo;
+use Illuminate\Contracts\Pagination\CursorPaginator;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
+use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
+use Modules\Children\Models\Child;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
@@ -59,6 +64,87 @@ class MissingReportService
         Log::info('Missing report submitted', ['report' => $report->public_id]);
 
         return $report->load('documents');
+    }
+
+    /**
+     * A LOGGED-IN parent raises an alert from one of their child profiles.
+     * Same rules as an anonymous report: it stays PENDING until an admin verifies it.
+     */
+    public function submitForChild(User $parent, Child $child, array $data): MissingReport
+    {
+        abort_unless($child->user_id === (int) $parent->id, 404);
+        abort_if($child->photo_path === null, 422, __('Add a photo to the child profile first.'));
+        abort_if(
+            $child->reports()->whereIn('status', [ReportStatus::Pending, ReportStatus::Approved])->exists(),
+            409,
+            __('This child already has an active alert.'),
+        );
+
+        // The alert gets its OWN copy of the photo: editing the profile later does not change the alert.
+        $disk = Storage::disk(config('safeme.disk'));
+        $photoPath = 'children/photos/' . Str::random(40) . '.jpg';
+        $disk->copy($child->photo_path, $photoPath);
+
+        try {
+            $report = new MissingReport([
+                'child_name'      => $child->name,
+                'child_age'       => $child->birth_date?->age ?? $data['child_age'],
+                'child_gender'    => $child->gender,
+                'child_photo_path'=> $photoPath,
+                'description'     => $data['description'] ?? $child->description,
+                'last_seen_at'    => $data['last_seen_at'],
+                'last_seen_lat'   => $data['last_seen_lat'],
+                'last_seen_lng'   => $data['last_seen_lng'],
+                'last_seen_place' => $data['last_seen_place'] ?? null,
+                'reporter_name'   => $parent->name,
+                'reporter_phone'  => $data['reporter_phone'],
+                'relationship'    => $data['relationship'],
+            ]);
+            $report->forceFill(['user_id' => $parent->id, 'child_id' => $child->id])->save();
+        } catch (\Illuminate\Database\UniqueConstraintViolationException) {
+            // Two clicks at the same moment: the database index kept only one alert.
+            $disk->delete($photoPath);
+            abort(409, __('This child already has an active alert.'));
+        } catch (Throwable $e) {
+            $disk->delete($photoPath);
+            throw $e;
+        }
+
+        Log::info('Missing report submitted by parent account', ['report' => $report->public_id]);
+
+        return $report;
+    }
+
+    /** The alerts of this parent account, newest first. */
+    public function listFor(User $parent): Collection
+    {
+        return MissingReport::where('user_id', $parent->id)
+            ->withCount(['sightings', 'comments'])
+            ->with('child:id,public_id,name')
+            ->latest()
+            ->get()
+            ->map(fn (MissingReport $r) => $r->makeVisible(['rejection_reason']));
+    }
+
+    /** 404 for anyone but the parent who created the alert. */
+    public function ensureOwner(MissingReport $report, User $user): void
+    {
+        abort_unless($report->isOwnedBy($user), 404);
+    }
+
+    /**
+     * The public feed, like a social network: newest verified alerts first, 10 per page,
+     * "cursor" pagination (fast and stable while new alerts arrive). Children found in the
+     * last 24 hours stay visible with a "Found" badge (good news is shared too).
+     */
+    public function feed(): CursorPaginator
+    {
+        return MissingReport::query()
+            ->where(fn ($q) => $q->where('status', ReportStatus::Approved)
+                ->orWhere(fn ($q) => $q->where('status', ReportStatus::Found)->where('resolved_at', '>', now()->subDay())))
+            ->withCount(['comments' => fn ($q) => $q->where('status', 'visible')])
+            ->orderByDesc('id')
+            ->cursorPaginate(10);
     }
 
     /** The reporter proves who they are with the phone number used in the report. */
@@ -137,7 +223,9 @@ class MissingReportService
     /** One public alert with its search zone and confirmed sightings. */
     public function publicAlert(MissingReport $report): array
     {
-        abort_unless($report->status->isPublic(), 404);
+        $recentlyFound = $report->status === ReportStatus::Found && $report->resolved_at?->gt(now()->subDay());
+        abort_unless($report->status->isPublic() || $recentlyFound, 404);
+        $report->loadCount(['comments' => fn ($q) => $q->where('status', 'visible')]);
 
         $report->load(['sightings' => fn ($query) => $query->where('status', SightingStatus::Confirmed)->latest('seen_at')]);
 

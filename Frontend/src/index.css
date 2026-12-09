@@ -135,6 +135,58 @@
   text-transform: uppercase;
 }
 
+/* App forms: one look for every input, select and textarea */
+@utility field {
+  display: block;
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.75rem;
+  border: 2px solid var(--color-line);
+  border-radius: 0.5rem;
+  background-color: var(--color-white);
+  color: var(--color-teal-deep);
+  transition-property: border-color;
+  transition-duration: 150ms;
+  &:focus {
+    border-color: var(--color-teal);
+    outline: none;
+  }
+}
+
+/* App buttons: same "hard shadow" feel as ButtonLink on the landing page */
+@utility btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0 1.25rem;
+  border: 2px solid var(--color-teal-deep);
+  border-radius: 0.375rem;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  box-shadow: var(--shadow-hard-sm);
+  transition-property: transform, box-shadow, background-color;
+  transition-duration: 100ms;
+  &:active:not(:disabled) {
+    transform: translate(3px, 3px);
+    box-shadow: none;
+  }
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}
+@utility btn-primary {
+  @apply btn bg-amber-deep text-white hover:bg-[#a9580c];
+}
+@utility btn-secondary {
+  @apply btn bg-white text-teal-deep hover:bg-cream;
+}
+
 /* The "card" look of the whole site: white, 2px dark border, hard shadow */
 @utility card {
   background-color: var(--color-white);

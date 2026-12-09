@@ -26,7 +26,8 @@ enum ReportStatus: string
   public function allowedTransitions(): array
   {
     return match ($this) {
-      self::Pending  => [self::Approved, self::Rejected],
+      // The parent may also cancel a pending alert (child back home before the review).
+      self::Pending  => [self::Approved, self::Rejected, self::Found, self::Closed],
       self::Approved => [self::Found, self::Closed],
       self::Rejected, self::Found, self::Closed => [],
     };

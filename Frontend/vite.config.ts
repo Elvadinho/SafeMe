@@ -7,4 +7,6 @@ import tailwindcss from '@tailwindcss/vite'
 // - tailwindcss() → scans src/ for class names and generates only the CSS you use
 export default defineConfig({
   plugins: [react(), tailwindcss()],
+  // Demo through a cloudflared tunnel: let the dev server answer on *.trycloudflare.com
+  server: { allowedHosts: ['.trycloudflare.com'] },
 })

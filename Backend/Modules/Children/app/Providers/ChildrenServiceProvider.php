@@ -22,7 +22,9 @@ class ChildrenServiceProvider extends ModuleServiceProvider
      *
      * @var string[]
      */
-    // protected array $commands = [];
+    protected array $commands = [
+        \Modules\Children\Demo\TrackerDemoCommand::class, // presentation demo (remove with app/Demo)
+    ];
 
     /**
      * Provider classes to register.
